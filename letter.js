@@ -8,7 +8,7 @@
 // from     Your name. "" hides it.
 
 Card.letter = {
-  to: "Maria Rafeala Franco",
+  to: "Maria Rafaela Franco",
 
   message: `Merry Christmas po, it's our first Christmas away from each other, but I still feel loved to the point na daw sugar moms kna gni.
 
