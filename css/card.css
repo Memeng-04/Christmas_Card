@@ -10,15 +10,15 @@
   --gold: #f2bf45;
   --card-w: min(76vw, 40svh, 400px);
   --card-h: calc(var(--card-w) * 430 / 300);
-  --open-w: min(88vw, 540px);
-  --open-h: min(86svh, 760px);
+  --open-w: min(90vw, 540px);
+  --open-h: min(92svh, 760px);
 }
 
 * { box-sizing: border-box; margin: 0; }
 [hidden] { display: none !important; }
 
 html, body { height: 100%; overflow: hidden; }
-body { background: var(--cloth); color: var(--paper); font-family: Bitter, Georgia, serif; -webkit-tap-highlight-color: transparent; }
+body { background: var(--cloth); color: var(--paper); font-family: Bitter, Georgia, serif; -webkit-tap-highlight-color: transparent; touch-action: manipulation; }
 
 #cloth { position: fixed; top: 0; left: 0; display: block; }
 .unseen { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
@@ -62,20 +62,21 @@ noscript { position: fixed; inset: 0; display: grid; place-content: center; padd
 #letter { position: absolute; inset: 0; color: var(--ink); overflow-y: auto; overscroll-behavior: contain; opacity: 0; }
 #letter-page {
   min-height: 100%; display: flex; flex-direction: column;
-  padding: clamp(1.6rem, 7vw, 3.2rem) clamp(1.4rem, 7vw, 3.2rem) 0;
-  font-size: 1.125rem; line-height: 1.65; overflow-wrap: anywhere;
+  padding: min(7vw, 2.8em) min(7vw, 2.8em) 0;
+  font-size: 18px; /* the largest size; main.js shrinks long letters to fit */
+  line-height: 1.6; overflow-wrap: anywhere;
 }
-#letter-to { font: 400 2.6rem/1 'Jersey 10', Bitter, serif; margin-bottom: 1.4rem; outline: none; }
-#letter-body p { white-space: pre-line; margin-bottom: 1.1rem; }
-#letter-closing { margin-top: .6rem; }
+#letter-to { font: 400 2.2em/1 'Jersey 10', Bitter, serif; margin-bottom: .55em; outline: none; }
+#letter-body p { white-space: pre-line; margin-bottom: .9em; }
+#letter-closing { margin-top: .4em; }
 #letter-from { font-weight: 700; }
 #letter footer {
-  margin-top: auto; padding-top: 1.5rem; display: flex; justify-content: space-between; align-items: flex-end;
+  margin-top: auto; padding-top: .8em; display: flex; justify-content: space-between; align-items: flex-end;
 }
-#posy { display: block; width: 150px; height: 150px; margin-right: -1rem; }
+#posy { display: block; width: 7.8em; height: 7.8em; margin-right: -.8em; }
 #again {
-  font: inherit; font-size: 1rem; color: var(--ink); background: none; cursor: pointer;
-  border: 2px dashed currentColor; padding: .45rem .9rem; margin-bottom: 1.6rem;
+  font: inherit; font-size: 1rem; min-height: 44px; color: var(--ink); background: none; cursor: pointer;
+  border: 2px dashed currentColor; padding: .45rem .9rem; margin-bottom: 1.2em;
 }
 #again:hover { background: var(--ink); color: var(--paper); }
 #again:focus-visible { outline: 3px solid var(--ink); outline-offset: 3px; }
@@ -84,9 +85,14 @@ noscript { position: fixed; inset: 0; display: grid; place-content: center; padd
   width: var(--open-w); height: var(--open-h);
   transition: width .9s .5s ease-in-out, height .9s .5s ease-in-out, transform .9s .5s ease-in-out;
 }
+/* Used for a moment by main.js to measure the letter at its opened size. */
+#card.measuring { width: var(--open-w) !important; height: var(--open-h) !important; transition: none !important; }
 [data-scene='letter'] #cover { transform: rotateY(-160deg); transition: transform 1.4s cubic-bezier(.45, .05, .25, 1); }
 [data-scene='letter'] #letter { opacity: 1; transition: opacity .6s 1.3s; }
 
+@media (max-width: 600px) {
+  #posy { width: 5.6em; height: 5.6em; }
+}
 /* With room to spare, slide right so both halves of the open card show. */
 @media (min-width: 1000px) {
   [data-scene='letter'] #card { transform: translateX(46%); }

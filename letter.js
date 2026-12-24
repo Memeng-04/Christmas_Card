@@ -8,13 +8,17 @@
 // from     Your name. "" hides it.
 
 Card.letter = {
-  to: "",
+  to: "Maria Rafeala Franco",
 
-  message: `Write your letter here.
+  message: `Merry Christmas po, it's our first Christmas away from each other, but I still feel loved to the point na daw sugar moms kna gni.
 
-Leave a blank line to start a new paragraph.`,
+But I am really grateful for you, even if you stressed me out a lot, very a lot.
 
-  closing: "Merry Christmas,",
+But I just want to take a moment to thank you for your presence, and I am always grateful for what you do.
 
-  from: "Your name",
+And that's all, cause this gon be too long.`,
+
+  closing: "Merry Christmas po, I love you,",
+
+  from: "Sino pabi",
 };

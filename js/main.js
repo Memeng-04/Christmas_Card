@@ -35,6 +35,17 @@
     }));
   }
 
+  // Shrinks the text until the whole letter fits; past the smallest size it scrolls.
+  function sizeLetter() {
+    const page = $('letter-page'), card = $('card');
+    card.classList.add('measuring');
+    for (let size = 18; size >= 15; size -= 0.5) {
+      page.style.fontSize = `${size}px`;
+      if (letter.scrollHeight <= letter.clientHeight) break;
+    }
+    card.classList.remove('measuring');
+  }
+
   // Stitches are always a whole number of screen pixels, so they stay crisp.
   function fit() {
     const dpr = sharpness();
@@ -134,13 +145,15 @@
   let resizing;
   addEventListener('resize', () => {
     clearTimeout(resizing);
-    resizing = setTimeout(() => { fit(); prepare(null); settled = true; }, 120);
+    resizing = setTimeout(() => { sizeLetter(); fit(); prepare(null); settled = true; }, 120);
   });
 
   fillLetter();
   const ready = document.fonts.load('94px "Jersey 10"', 'Merry Christmas').catch(() => {});
   document.body.dataset.scene = scene = 'bloom';
-  Promise.race([ready, new Promise((r) => setTimeout(r, 2500))]).then(() => {
+  const body = Promise.all([400, 700].map((w) => document.fonts.load(`${w} 18px Bitter`))).catch(() => {});
+  Promise.race([Promise.all([ready, body]), new Promise((r) => setTimeout(r, 2500))]).then(() => {
+    sizeLetter();
     fit();
     prepare(null);
     if (early) go(early);
