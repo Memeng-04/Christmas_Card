@@ -1,0 +1,45 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="robots" content="noindex">
+  <meta name="theme-color" content="#1f5144">
+  <title>Merry Christmas</title>
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'><rect width='16' height='16' rx='3' fill='%231f5144'/><path d='M4 4l8 8M12 4l-8 8' stroke='%23f2bf45' stroke-width='3' stroke-linecap='round'/></svg>">
+  <link rel="stylesheet" href="css/card.css">
+</head>
+<body>
+  <canvas id="cloth" aria-hidden="true"></canvas>
+  <h1 class="unseen">Merry Christmas</h1>
+
+  <main id="stage">
+    <div id="card">
+      <article id="letter" inert>
+        <div id="letter-page">
+          <h2 id="letter-to" tabindex="-1"></h2>
+          <div id="letter-body"></div>
+          <p id="letter-closing"></p>
+          <p id="letter-from"></p>
+          <footer>
+            <button id="again" type="button">Watch again</button>
+            <canvas id="posy" aria-hidden="true"></canvas>
+          </footer>
+        </div>
+      </article>
+      <button id="cover" type="button" aria-labelledby="hint" disabled>
+        <canvas id="cover-cloth"></canvas>
+      </button>
+    </div>
+    <p id="hint">Tap the card to open it</p>
+  </main>
+
+  <noscript>This card needs JavaScript. Turn it on in your browser, then reload.</noscript>
+
+  <script src="js/flowers.js"></script>
+  <script src="js/stitch.js"></script>
+  <script src="js/scenes.js"></script>
+  <script src="letter.js"></script>
+  <script src="js/main.js"></script>
+</body>
+</html>

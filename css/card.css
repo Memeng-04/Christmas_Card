@@ -1,0 +1,96 @@
+@font-face { font-family: 'Jersey 10'; src: url('../fonts/jersey10-latin-ext.woff2') format('woff2'); font-display: swap; unicode-range: U+0100-02BA, U+1E00-1E9F, U+1EF2-1EFF, U+20A0-20C0; }
+@font-face { font-family: 'Jersey 10'; src: url('../fonts/jersey10-latin.woff2') format('woff2'); font-display: swap; unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02C6, U+02DA, U+02DC, U+2000-206F, U+20AC, U+2122; }
+@font-face { font-family: 'Bitter'; font-weight: 400 700; src: url('../fonts/bitter-latin-ext.woff2') format('woff2'); font-display: swap; unicode-range: U+0100-02BA, U+1E00-1E9F, U+1EF2-1EFF, U+20A0-20C0; }
+@font-face { font-family: 'Bitter'; font-weight: 400 700; src: url('../fonts/bitter-latin.woff2') format('woff2'); font-display: swap; unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02C6, U+02DA, U+02DC, U+2000-206F, U+20AC, U+2122; }
+
+:root {
+  --cloth: #1f5144;
+  --paper: #dfe9e4;
+  --ink: #163c33;
+  --gold: #f2bf45;
+  --card-w: min(76vw, 40svh, 400px);
+  --card-h: calc(var(--card-w) * 430 / 300);
+  --open-w: min(88vw, 540px);
+  --open-h: min(86svh, 760px);
+}
+
+* { box-sizing: border-box; margin: 0; }
+[hidden] { display: none !important; }
+
+html, body { height: 100%; overflow: hidden; }
+body { background: var(--cloth); color: var(--paper); font-family: Bitter, Georgia, serif; -webkit-tap-highlight-color: transparent; }
+
+#cloth { position: fixed; top: 0; left: 0; display: block; }
+.unseen { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
+noscript { position: fixed; inset: 0; display: grid; place-content: center; padding: 2rem; text-align: center; }
+
+#stage {
+  position: fixed; inset: 0; display: grid; place-content: center; justify-items: center; gap: 2.25rem;
+  perspective: 1500px;
+  opacity: 0; visibility: hidden; transform: translateY(12vh);
+  transition: opacity .3s, visibility 0s .3s, transform 0s .3s;
+}
+[data-scene='card'] #stage, [data-scene='letter'] #stage {
+  opacity: 1; visibility: visible; transform: none;
+  transition: opacity .7s, transform .9s cubic-bezier(.2, .8, .2, 1);
+}
+
+#card {
+  position: relative; width: var(--card-w); height: var(--card-h);
+  background: var(--paper); box-shadow: 0 24px 44px #0008, 0 3px 6px #0005;
+  transform-style: preserve-3d;
+}
+#hint {
+  font-size: 1.15rem; padding: .3rem .9rem; background: var(--cloth); transition: opacity .3s;
+}
+[data-scene='letter'] #hint { opacity: 0; position: absolute; bottom: 0; }
+
+/* The cover turns on its left edge; its back is plain paper. */
+#cover {
+  position: absolute; inset: 0; width: 100%; height: 100%; padding: 0; border: 5px solid var(--paper);
+  background: var(--cloth); cursor: pointer;
+  transform-origin: left; transform-style: preserve-3d;
+}
+#cover canvas { display: block; width: 100%; height: 100%; object-fit: cover; backface-visibility: hidden; }
+#cover::after {
+  content: ''; position: absolute; inset: -5px; background: linear-gradient(to left, #c3d2cb, var(--paper) 18%);
+  transform: rotateY(180deg) translateZ(1px); backface-visibility: hidden;
+}
+#cover:focus-visible { outline: 3px solid var(--gold); outline-offset: 5px; }
+#cover:disabled { cursor: default; }
+
+#letter { position: absolute; inset: 0; color: var(--ink); overflow-y: auto; overscroll-behavior: contain; opacity: 0; }
+#letter-page {
+  min-height: 100%; display: flex; flex-direction: column;
+  padding: clamp(1.6rem, 7vw, 3.2rem) clamp(1.4rem, 7vw, 3.2rem) 0;
+  font-size: 1.125rem; line-height: 1.65; overflow-wrap: anywhere;
+}
+#letter-to { font: 400 2.6rem/1 'Jersey 10', Bitter, serif; margin-bottom: 1.4rem; outline: none; }
+#letter-body p { white-space: pre-line; margin-bottom: 1.1rem; }
+#letter-closing { margin-top: .6rem; }
+#letter-from { font-weight: 700; }
+#letter footer {
+  margin-top: auto; padding-top: 1.5rem; display: flex; justify-content: space-between; align-items: flex-end;
+}
+#posy { display: block; width: 150px; height: 150px; margin-right: -1rem; }
+#again {
+  font: inherit; font-size: 1rem; color: var(--ink); background: none; cursor: pointer;
+  border: 2px dashed currentColor; padding: .45rem .9rem; margin-bottom: 1.6rem;
+}
+#again:hover { background: var(--ink); color: var(--paper); }
+#again:focus-visible { outline: 3px solid var(--ink); outline-offset: 3px; }
+
+[data-scene='letter'] #card {
+  width: var(--open-w); height: var(--open-h);
+  transition: width .9s .5s ease-in-out, height .9s .5s ease-in-out, transform .9s .5s ease-in-out;
+}
+[data-scene='letter'] #cover { transform: rotateY(-160deg); transition: transform 1.4s cubic-bezier(.45, .05, .25, 1); }
+[data-scene='letter'] #letter { opacity: 1; transition: opacity .6s 1.3s; }
+
+/* With room to spare, slide right so both halves of the open card show. */
+@media (min-width: 1000px) {
+  [data-scene='letter'] #card { transform: translateX(46%); }
+}
+@media (prefers-reduced-motion: reduce) {
+  #stage, #card, #letter, #cover, #hint { transition: opacity .4s !important; }
+}
